@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surprise 🎁</title>
+<style>
+  body { text-align:center; background:#ffe4ec; font-family:cursive; color:#8b1e3f; padding:60px 20px; }
+  button { font-size:20px; padding:10px 25px; margin:10px; border:0; border-radius:30px; background:#d6336c; color:white; }
+  .flower { position:fixed; top:-40px; font-size:28px; animation:fall 6s linear infinite; pointer-events:none; }
+  @keyframes fall { to { top:110vh; transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="page" id="p1">
+  <h1>Unakku oru surprise Mahh 💌</h1>
+  <button onclick="show('p2')">Open</button>
+</div>
+
+<div class="page" id="p2" hidden>
+  <h1>Merry Christmas 🎄<br>Happy New Year My Happiest one!! next year um idha maari naama happy ah irukanum🎉 🎆</h1>
+  <h2>🌸 🍫 🎁 🧸 🌹</h2>
+  <button onclick="show('p3')">Next</button>
+</div>
+
+<div class="page" id="p3" hidden>
+  <h2>Un mela evlo paasam iruku!? 💖</h2>
+  <h1 id="pct">0%</h1>
+  <button onclick="this.hidden=true; meter()">Check</button>
+  <button id="next" onclick="show('p6')" hidden>Next</button>
+</div>
+<div class="page" id="p6" hidden>
+  <h2>Enakku romba pidichadhu enna? 🤔</h2>
+  <button onclick="alert('Correct! 🥳'); show('p7')">Chocolate 🍫</button>
+  <button onclick="alert('Thappu! Try again 😜')">Pavakkai 🥒</button>
+</div>
+
+<div class="page" id="p7" hidden>
+  <h2>Timmy mahh pics photos 📸</h2>
+  <img src="photo1.png" width="80%"><br>
+<img src="photo2.jpeg" width="80%"><br>
+  <button onclick="show('p4')">Next</button>
+</div>
+
+<div class="page" id="p4" hidden>
+  <h2>Namma eppavum friends-ah irukkalama? 🥹</h2>
+  <button onclick="show('p5')">Yes</button>
+  <button id="no" onpointerenter="run()" onclick="run()">No</button>
+</div>
+
+<div class="page" id="p5" hidden>
+  <details>
+    <summary style="font-size:28px">💌 Tap to open my letter</summary>
+    <p>Dear jalaja,<br>✨💗 💗🫂 Ammaaa, nee eppovume happy-ah irukkanum ma! Un life-la nee aasapadra ella vishayamum seekirama nadakkanum. Nee nalla padichu, unakku pudicha maadhiri oru nalla job-la settle aaganum. Un dreams ellame nijamaaganum. Nee aasapadra ovvoru vishayathayum kadavul unakku kandippa kudukkanum nu naan manasaara wish panren. 🥹❤️
+
+Kadavul unakku neraya happiness-um, nalla health-um, nimmadhiyum kudukkanum. Unakku pidicha maadhiri neraya gifts-um, surprises-um, nee aasapadra ellaame kidaikkanum. Un life full-ah happiness-ah irukkanum. 🧿🎀
+
+Mathavangala pathiye yosichittu irukkaama, unakkagavum konjam time spend pannu ma. Neraya tension eduthukkaadha, adhigama work pannadha. Un health-ah nalla paathukko. Naan evlo help pannalum, nee adhigama work panradha paatha enakku romba kavalaya irukkum. Adhanala un health-ah neglect pannadha ma. Unakku enna venumo enkitta sollu, unna nalla paathukka naan irukken. ❤️
+
+Namma family-la irukkura ellaarum, thangachigalum, thambigalum ellaarum eppovume nalla irukkanum. Ellaarukkum kadavul nalla vazhiya kaattanum.
+
+Amma, nee eppovume sandhoshama irukkanum. Un mugathula irukkura sirippu eppovume maraiya koodaadhu. Unna naan nalla paathuppen ma. Nee un health-ah mattum nalla paathukko. Love you so much Ammaaa! 🥹🫂💗🧿** 🧿🎀🩷🫂.</p>
+    <h2>🍫 🌷 ✨</h2>
+  </details>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.hidden = p.id !== id);
+}
+function meter() {
+  let n = 0;
+  const t = setInterval(() => {
+    pct.textContent = ++n + '%';
+    if (n === 100) {
+      clearInterval(t);
+      pct.textContent = '∞ Infinity 💞';
+      next.hidden = false;
+    }
+  }, 30);
+}
+function run() {
+  no.style.position = 'fixed';
+  no.style.left = Math.random() * 70 + 'vw';
+  no.style.top = Math.random() * 80 + 'vh';
+}
+for (let i = 0; i < 12; i++) {
+  const f = document.createElement('div');
+  f.className = 'flower';
+  f.textContent = ['🌸','🌹','❄️','🍫'][i % 4];
+  f.style.left = Math.random() * 90 + 'vw';
+  f.style.animationDelay = Math.random() * 6 + 's';
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
